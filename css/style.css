@@ -164,6 +164,9 @@ blockquote p:last-child { margin-bottom: 0; }
 
 /* "Why ask me?" block on the Services page */
 .why { border-left: 6px solid var(--blue); padding: .25rem 0 .25rem 1.25rem; margin: 0 0 2.5rem; max-width: 46rem; }
+.hero > .why:last-child { margin-bottom: 0; }
+/* No background change between the intro and a plain section, so a smaller gap reads better */
+.hero + section:not(.band) { padding-top: 1.5rem; }
 .why h2 { border: 0; padding: 0; font-size: 1.4rem; margin: 0 0 .5rem; }
 
 /* About page: portrait with a playful motto beside it */
