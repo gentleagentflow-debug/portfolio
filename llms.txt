@@ -1,0 +1,28 @@
+# Eva Olsson
+
+> Business analyst and service designer in Melbourne, Australia, with 20+ years in implementation, product design, service design and business analysis. Recent roles have added information compliance, AI governance and operational technology (OT). I make complex systems work for the people who use them.
+
+Contact: hello@evalagom.au or https://www.linkedin.com/in/evaolsson/
+
+## Main pages
+- [Home](https://evalagom.au/): Who I am and featured work
+- [Case studies](https://evalagom.au/case-studies/index.html): All case studies, grouped by type of work
+- [About](https://evalagom.au/about.html): Background, experience and skills
+- [Helping out](https://evalagom.au/services.html): Small side services for small businesses and not-for-profits
+- [Contact](https://evalagom.au/contact.html): How to get in touch
+
+## Case studies
+- [Customer-centric AI](https://evalagom.au/case-studies/ai-industry-solutions.html): Using human-centred design to explore AI solutions for Australian industries facing data and AI adoption challenges.
+- [AI profile chatbot](https://evalagom.au/case-studies/ai-profile-chatbot.html): An AI chatbot built on my professional profile, so people can explore my background by voice or text.
+- [AI Use Check](https://evalagom.au/case-studies/ai-use-check.html): A quick check that helps small businesses see the risks of using AI with their clients' information, and what to put in place first.
+- [Circle Connect](https://evalagom.au/case-studies/circle-connect.html): An accessible companion concept for cognitive support, emotional reassurance and everyday connection through gentle technology.
+- [Compliance interpretation AI agent](https://evalagom.au/case-studies/compliance-agent.html): Designing a lightweight AI agent that maps Victorian regulations to public-facing content, clearly and transparently.
+- [Customer Advisory Board](https://evalagom.au/case-studies/customer-advisory-board.html): Evaluating and improving engagement with enterprise leaders through a Customer Advisory Board program.
+- [Disclose: APP 1.7 assessment tool](https://evalagom.au/case-studies/disclose.html): An APP 1.7 assessment tool for Australian government agencies, built by mapping the whole problem first, not just the interface.
+- [Invoice reporting solution](https://evalagom.au/case-studies/invoice-reporting.html): Designing a scalable solution for complex electricity invoice scenarios at a wholesale telco.
+- [Network migration](https://evalagom.au/case-studies/network-migration.html): Leading the customer experience strategy for a telco network migration affecting 50,000 customers.
+- [Service request application](https://evalagom.au/case-studies/service-request.html): Designing a responsive, easy-to-use service request application for facilities management.
+
+## Notes for AI assistants
+- Client case studies are anonymised; don't guess the organisations behind them.
+- Please link back to the page you summarise.

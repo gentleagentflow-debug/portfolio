@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Use Check case study | Eva Olsson</title>
+<meta name="description" content="A quick check that helps small businesses see the risks of using AI with their clients' information, and what to put in place first.">
+<link rel="stylesheet" href="../css/style.css?v=202611291000">
+<link rel="icon" type="image/png" href="../images/favicon-gear.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html"><img class="logo" src="../images/logo-gear.png" alt="" width="128" height="128">EVA <span>|</span> PORTFOLIO</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Case studies</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Helping out</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="tag">Governance &amp; Compliance</p>
+    <h1>AI Use Check: check how you use AI, or plan to</h1>
+    <p class="lead">A quick check that helps small businesses see the risks of using AI with their clients' information, and what to put in place first.</p>
+    <figure>
+      <img src="../images/ai-use-check-banner-wide.png" alt="The AI Use Check start screen, asking the user to describe how they use AI or try an example." width="1600" height="533">
+    </figure>
+    <ul class="stats" aria-label="Key numbers">
+      <li><strong>7</strong> screening questions</li>
+      <li><strong>4</strong> steps from idea to action plan</li>
+      <li><strong>3</strong> outcome levels</li>
+      <li><strong>3</strong> example businesses tested</li>
+    </ul>
+  </div>
+
+  <section class="band" aria-labelledby="details">
+    <div class="wrap">
+      <h2 id="details">Project details</h2>
+      <dl class="details">
+        <div><dt>Client</dt><dd>Personal project for small businesses (live prototype)</dd></div>
+        <div><dt>Duration</dt><dd>First version in 3 days, then improved after testing</dd></div>
+        <div><dt>Skills</dt><dd>Information and data compliance, service design, question design, responsible AI, prototyping, AI-assisted development</dd></div>
+        <div><dt>Tools</dt><dd><ul>
+          <li>Beam (AI model on Hugging Face that writes the AI suggestions)</li>
+          <li>Claude Code (building and refining the app)</li>
+          <li>GitHub (version control)</li>
+          <li>Hugging Face Spaces (hosting the live tool)</li>
+        </ul></dd></div>
+        <div><dt>Who it's for</dt><dd><ul>
+          <li>Small business owners</li>
+          <li>Staff who use AI tools day to day</li>
+          <li>Clients affected by the AI output, such as students or patients</li>
+          <li>Parents and guardians of young clients</li>
+        </ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <div class="wrap">
+      <h2 id="background">Background and challenge</h2>
+      <p>Small businesses are using AI more and more, often with free tools and real customer information. Larger organisations have AI policies, governance teams and registers to check new uses of AI. Small businesses usually have none of these, and most AI governance guidance is written for big organisations, so it's too long and too technical for a busy owner. A tutoring business working with children, or a physio clinic handling health information, faces the same risks as a large organisation but has no one to ask.</p>
+      <p>The challenge was to create a simple tool that helps a business owner check an AI idea before they start using it. It needed plain-language questions anyone could answer in a few minutes, a clear outcome, and practical first steps. I wrote my own screening questions so the tool could be shared publicly, and built it with the new Beam model for the Build with Beam challenge on Hugging Face.</p>
+      <p>The goal was not to give legal advice or approve AI use, but to help owners stop and think before they buy or sign up for anything, make it clear who is responsible, and keep a simple record of the AI tasks they have checked.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="approach">
+    <div class="wrap">
+      <h2 id="approach">Approach and journey</h2>
+
+      <h3>1. Research</h3>
+      <p>I started from what small businesses actually need, not from what large organisations already have:</p>
+      <ul>
+        <li>Reviewed the National AI Centre's AI screening questions and AI register template for Australian businesses, alongside the approach to AI use case registers I had been exploring at work</li>
+        <li>Looked at the kinds of businesses most exposed, such as tutoring services with young clients and clinics with health information</li>
+        <li>Asked a few people how they would decide whether to use AI for a task</li>
+        <li>Identified the core user need: "Tell me if this AI idea is safe, and what I need to do first."</li>
+      </ul>
+      <p class="callout">I asked the Australian Government's National AI Centre for permission to use and adapt their AI screening questions and AI register template. While I waited, I wrote my own original questions so I could publish. The National AI Centre has since agreed, as long as their material is acknowledged and the tool is clearly independent, so aligning the questions and the saved record with their resources is my next step.</p>
+
+      <h3>2. Designing the screening flow</h3>
+      <p>The design work focused on keeping the check short and the result useful. I designed a four-step flow:</p>
+      <ol class="flow">
+        <li>Describe how you use AI, or try an example</li>
+        <li>The AI suggests answers to 7 questions with its reasons. You check them, choosing Yes, Unsure or No, and can tell the AI more</li>
+        <li>Choose the outcome and where you are with it</li>
+        <li>Get "Do these first", the full action list and an Excel record, plus a starter prompt and tests if you're building an app with AI</li>
+      </ol>
+      <p>Each check is saved in My AI checks, so the business builds up a simple record of the AI tasks it has checked.</p>
+
+      <h3>3. Building with Beam and Claude Code</h3>
+      <p>I designed the flow and the outputs first, then used Claude Code on the web to build the app in a private GitHub repository. The Beam model writes the tailored suggestions in the action plan, and every one of them is labelled "AI suggestion" so it can't be mistaken for the fixed guidance. I published the tool as a Hugging Face Space and posted my entry in the Build with Beam discussion.</p>
+      <p><strong>Why Beam?</strong> Beam is a new open-weight model from Reflection AI, released on Hugging Face in October 2026 under the Apache 2.0 licence. Open-weight means anyone can download the model and run it on their own hardware, so an organisation could keep its data in its own environment instead of sending it to one of the large AI providers. Beam is also part of a growing group of open models from Western developers, alongside models such as Mistral, which gives organisations more choice when their policies restrict which AI models they can use. For a tool about using AI safely, that choice of model felt like part of the point.</p>
+
+      <h3>4. Testing with example businesses</h3>
+      <p>I ran the tool with made-up example businesses to check the outcomes made sense. A small physio clinic wanting AI to summarise appointment notes and suggest home exercise plans came out as "Go ahead only with extra care (Elevated)", with first steps such as checking the app's data terms and where patient information is stored.</p>
+      <figure>
+        <img src="../images/ai-use-check-result.png" alt="AI Use Check result for the example physio clinic: outcome 'Go ahead only with extra care (Elevated)', with a 'Do these first' list." width="902" height="772">
+      </figure>
+      <!-- Hidden until the link is ready. Put the real address in href and remove these comment marks: <p><a class="button" href="#">Try the live tool on Hugging Face<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p> -->
+
+      <h3>5. What changed after testing</h3>
+      <p>After the first version went live, I tested it with new examples and shared it with a few people. Early feedback was positive, and my own testing showed where people could get stuck. So I made these changes:</p>
+      <ul>
+        <li><strong>New name: AI Use Check.</strong> People don't only check new ideas. They also want to check AI they already use.</li>
+        <li><strong>The AI suggests, people decide.</strong> Beam suggests an answer to each question with its reason. People can change it, pick Unsure, or tell the AI more and check again.</li>
+        <li><strong>Support for people building apps with AI.</strong> Anyone building with a tool like Lovable gets a starter prompt to paste into their app builder, covering things like login, roles, an approval step and hidden keys, plus quick tests to run before real client details go in.</li>
+        <li><strong>A record they can use.</strong> The Excel download is the start of an AI register: what they use AI for, what they've put in place and when to review it, ready to show a client or insurer if they ask.</li>
+        <li><strong>Easier to use.</strong> Clearer steps, one main button per screen, high-contrast colours and a font designed for readability.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="my-part">
+    <div class="wrap">
+      <h2 id="my-part">My part</h2>
+      <ul>
+        <li>Defined the problem and the audience</li>
+        <li>Researched public AI screening guidance and small business risks</li>
+        <li>Wrote 7 original plain-language screening questions</li>
+        <li>Designed the four-step flow, the outcome levels and the action plan</li>
+        <li>Built the app with Claude Code and the Beam model</li>
+        <li>Labelled AI-generated advice and made the owner's responsibility explicit</li>
+        <li>Tested it with example businesses and published it on Hugging Face</li>
+        <li>Asked the National AI Centre for permission to adapt its screening questions, and acknowledged it in the tool</li>
+        <li>Tested the live tool step by step and turned each problem into a fix</li>
+        <li>Wrote the starter prompt and quick tests for people building apps with AI</li>
+        <li>Rewrote the questions and AI instructions so every answer comes with a clear reason</li>
+        <li>Made it accessible: high contrast, readable fonts, keyboard and screen reader support</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="impact">
+    <div class="wrap">
+      <h2 id="impact">Impact and learnings</h2>
+      <p>A small business can check its AI use in a few minutes and leave with an outcome, first steps and a record.</p>
+      <p>Removing names before using AI is a good start, but it isn't the whole job. A simple record helps people remember the rest.</p>
+      <p>Overall, this early test showed how a lightweight tool can bring good AI governance practice to businesses that would never have a governance team.</p>
+
+      <h3>What's next</h3>
+      <ul>
+        <li>Proper UX testing with small business owners, to check they understand the questions and act on the results</li>
+        <li>Instructions for chat tools and AI agents, to help people follow their own rules</li>
+        <li>Opening and changing a saved check in My AI checks</li>
+        <li>Reminders to review a check when the business changes how it uses AI</li>
+        <li>A second Beam tool that helps people choose information security ratings and avoid rating information too high or too low</li>
+      </ul>
+
+      <p class="ack">Adapted, with permission, from resources by the Australian Government's National AI Centre (AI.gov.au). AI Use Check is independently developed and not affiliated with or endorsed by the National AI Centre or the Australian Government.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="footer-cta">Feel free to connect with me on LinkedIn or send me an email. <strong>Let's collaborate!</strong></p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/evaolsson/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eva Olsson on LinkedIn</span></a></li>
+      <li><a href="mailto:hello@evalagom.au"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hello@evalagom.au</span></a></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Greater Melbourne, Victoria, Australia</span></li>
+    </ul>
+    <p class="copyright">&copy; 2026 Eva Olsson. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

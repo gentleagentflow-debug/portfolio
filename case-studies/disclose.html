@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclose: APP 1.7 assessment tool case study | Eva Olsson</title>
+<meta name="description" content="An APP 1.7 assessment tool for Australian government agencies, built by mapping the whole problem first, not just the interface.">
+<link rel="stylesheet" href="../css/style.css?v=202611291000">
+<link rel="icon" type="image/png" href="../images/favicon-gear.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html"><img class="logo" src="../images/logo-gear.png" alt="" width="128" height="128">EVA <span>|</span> PORTFOLIO</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Case studies</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Helping out</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="tag">Governance &amp; Compliance</p>
+    <h1>Disclose</h1>
+    <p class="lead">An APP 1.7 assessment tool for Australian government agencies, built by mapping the whole problem first, not just the interface.</p>
+    <figure>
+      <img src="../images/disclose-hero.jpg" alt="A person in a hooded jacket stands alone in silhouette on a wet floor, in front of a large, bright window." width="1600" height="1293">
+      <figcaption>Photo by Ajaykumar Kannan on Unsplash</figcaption>
+    </figure>
+    <ul class="stats" aria-label="Key numbers">
+      <li><strong>2</strong> governance layers defined</li>
+      <li><strong>4</strong> user journeys designed</li>
+      <li><strong>9</strong> stakeholders mapped</li>
+      <li><strong>3</strong> outputs from one assessment</li>
+    </ul>
+  </div>
+
+  <section class="band" aria-labelledby="details">
+    <div class="wrap">
+      <h2 id="details">Project details</h2>
+      <dl class="details">
+        <div><dt>Client</dt><dd>Governance and compliance (portfolio demonstration)</dd></div>
+        <div><dt>Duration</dt><dd>A few hours over a 2-day sprint (research, design and three build iterations)</dd></div>
+        <div><dt>Skills</dt><dd>Service design, business process analysis, user journey mapping, structured reasoning, regulatory research, prototyping</dd></div>
+        <div><dt>Tools</dt><dd><ul>
+          <li>Claude (Sonnet 5): regulatory research, stakeholder mapping, structured reasoning, prompt design</li>
+          <li>Claude Fable 5: prototype build and iteration</li>
+          <li>Base44: comparison prototype</li>
+          <li>GitHub: version control</li>
+          <li>Netlify: deployment</li>
+          <li>Public sources: Digital Transformation Agency (DTA), OVIC, NSW Digital, Treasury Board of Canada Secretariat</li>
+        </ul></dd></div>
+        <div><dt>Key stakeholders (hypothetical)</dt><dd><ul>
+          <li>Business and system owners</li>
+          <li>AI governance specialists</li>
+          <li>Legal counsel</li>
+          <li>Executives and accountable officers</li>
+          <li>Citizens affected by automated decisions</li>
+          <li>Technical validators</li>
+          <li>The DTA and equivalent state bodies</li>
+        </ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <div class="wrap">
+      <h2 id="background">Background and challenge</h2>
+      <p>From 10 December 2026, under the new Australian Privacy Principle 1.7, agencies and businesses covered by the Privacy Act must explain in their privacy policy when a computer program uses personal information to make, or help make, decisions that significantly affect people. 94 agencies already had to build their own AI register by June 2026, each working alone, with no shared system or format, and everything emailed to the DTA every six months.</p>
+      <p>I wanted to see whether a compliance process like this could be designed around the people it affects, not just the regulation it satisfies. So before building anything, I asked who is actually affected, and what each of them needs.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="approach">
+    <div class="wrap">
+      <h2 id="approach">Approach and journey</h2>
+
+      <h3>Who's involved, and what they need</h3>
+      <p>APP 1.7 isn't a task for one team. It's a whole-of-system workflow touching nine roles, from the business owner checking a new system to the citizen who receives the automated decision. I mapped all nine stakeholders and four user journeys before any prototype work started. Different people experience the same regulation in completely different ways, which is why one generic form was never going to work.</p>
+      <figure>
+        <img src="../images/disclose-stakeholder-map.png" alt="Stakeholder map of the nine roles involved in APP 1.7, from business owners to affected citizens." width="1427" height="541">
+      </figure>
+      <dl class="details">
+        <div><dt>A business owner checking if a new system needs to be disclosed</dt><dd>Describes the system in plain language, answers three yes/no questions, and finds out straight away if it's in scope. If it is, it goes to the AI governance specialist.</dd></div>
+        <div><dt>An AI governance specialist completing the assessment</dt><dd>Completes the full assessment and self-certifies if it's low risk, or sends it for technical and legal sign-off if it's medium or high risk. The tool then generates a register entry, a citizen notice and an executive summary.</dd></div>
+        <div><dt>A citizen affected by an automated decision</dt><dd>Gets a plain-language explanation of how the decision was made, can ask for the reasoning behind their own case, and can request a formal review.</dd></div>
+        <div><dt>An executive tracking progress before the deadline</dt><dd>Opens a dashboard showing what's covered, what's proven rather than just documented, and where the gaps are.</dd></div>
+      </dl>
+      <p>The nine roles also showed that one request, "add a disclosure form", was hiding nine different needs, each with different stakes and different proof requirements.</p>
+
+      <h3>Building and testing the prototype</h3>
+      <p>The prototype centres on one design decision: separating "Documented" (system-level paperwork) from "Proven in practice" (decision-level proof). A use case can be fully written up and still fail to give a real explanation when someone asks for one. One assessment generates three outputs: a register entry, a plain-language citizen notice and an executive summary, with sign-off based on risk.</p>
+      <p>I rebuilt the same concept on a second AI platform as a comparison. The thinking carried across cleanly, which confirmed that speed and a polished interface are no substitute for doing the thinking first.</p>
+
+      <h3>The missing technical roles</h3>
+      <p>The prototype also makes clear what it can't replace: a technical validator to check the model behaves the way it's documented to, and a data scientist or ML engineer to provide evidence for testing and explainability. Without them, there's no way to tell a system that's only documented on paper from one that's proven to work as it says.</p>
+      <p>This excerpt from the brief that guided the build shows the reasoning before any code was written:</p>
+      <blockquote>
+        <p>The core problem this tool solves: agencies don't have a consistent way to determine what APP 1.7 requires of them, translate that into something a citizen can understand, and prove the compliance is real and current — not just a document filed once and forgotten while the system keeps evolving.</p>
+        <p><strong>Layer 1 — System-level compliance:</strong> documented once, re-triggered on change.</p>
+        <p><strong>Layer 2 — Decision-level compliance:</strong> happens every time the system actually makes or informs a decision about a real person.</p>
+        <p>Most agencies will nail Layer 1 and completely miss Layer 2.</p>
+      </blockquote>
+      <p>The prototype is live as a standalone site, deployed with GitHub and Netlify. It's rough and the UX and UI aren't polished, but it gives a first concrete sense of the experience to build on.</p>
+      <!-- Hidden until the link is ready. Put the real address in href and remove these comment marks: <p><a class="button" href="#">Try Disclose: APP 1.7 disclosure and assessment<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p> -->
+      <figure>
+        <img src="../images/disclose-prototype.png" alt="Screen from the Disclose prototype showing the assessment and its three outputs." width="1175" height="897">
+      </figure>
+
+      <h3>The Base44 comparison</h3>
+      <p>I rebuilt the concept on Base44 as a comparison (free account needed). The build took minutes, and everything from the original research was still there: the stakeholder map, the two-layer compliance model, the reference library and the same honest list of what it doesn't do. The interface was fast to build, but no tool could shortcut the thinking behind it. That had to come first, whichever platform built the front end.</p>
+      <!-- Hidden until the link is ready. Put the real address in href and remove these comment marks: <p><a href="#">Try the Base44 version</a></p> -->
+      <figure>
+        <img src="../images/disclose-base44.png" alt="Screen from the Base44 version of Disclose." width="1600" height="846">
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="my-part">
+    <div class="wrap">
+      <h2 id="my-part">My part</h2>
+      <ul>
+        <li>Researched Commonwealth, Victorian, NSW and Canadian frameworks on my own</li>
+        <li>Mapped nine stakeholders and four user journeys before any prototype design</li>
+        <li>Designed the two-layer "Documented vs Proven in practice" compliance model</li>
+        <li>Directed several structured build iterations with Claude Fable 5, including UX critique-and-improve cycles</li>
+        <li>Caught and corrected several of my own unverified claims during research and build</li>
+        <li>Deployed the prototype myself with GitHub and Netlify</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="impact">
+    <div class="wrap">
+      <h2 id="impact">Impact and learnings</h2>
+      <p>The hardest part of a problem like this is agreement, not the interface. A tool can ask the right questions and show the gaps, but it can't verify that a system behaves the way it's described. That still needs a technically qualified reviewer.</p>
+      <p>I also caught and corrected several of my own overclaims along the way, which is a small case for the discipline the tool is trying to enforce: don't claim more than you can prove. A credible version of this needs co-design across agencies. No single team can solve it alone.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="footer-cta">Feel free to connect with me on LinkedIn or send me an email. <strong>Let's collaborate!</strong></p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/evaolsson/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eva Olsson on LinkedIn</span></a></li>
+      <li><a href="mailto:hello@evalagom.au"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hello@evalagom.au</span></a></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Greater Melbourne, Victoria, Australia</span></li>
+    </ul>
+    <p class="copyright">&copy; 2026 Eva Olsson. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

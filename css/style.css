@@ -1,0 +1,214 @@
+/* Brand: blue #2458A4, yellow #F5DA4D (highlights only, always with black text),
+   charcoal #333333, pale band #F3F5F8. Text is near-black on white for maximum contrast.
+
+   Lines: soft grey (--line) by default. Strong black lines are used sparingly,
+   only to anchor numbers (stats) and to separate list items (jobs). */
+/* Fonts are stored in the site, so visitors' browsers never contact a font service.
+   Nunito Sans (text and sub-headings) and Outfit (headings): SIL Open Font License. */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/nunito-sans-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-text: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Outfit", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --blue: #2458A4;
+  --yellow: #F5DA4D;
+  --charcoal: #333333;
+  --band: #F3F5F8;
+  --text: #111111;
+  --white: #FFFFFF;
+  --line: #D6DBE2;
+  --radius: 8px;
+  --max: 72rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; }
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+a { color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 4px solid var(--text); outline-offset: 3px; background: var(--yellow); color: var(--text); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+img { max-width: 100%; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--yellow); color: var(--text); padding: .75rem 1rem; font-weight: 700; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+/* Icons (inline SVG, sized to the text next to them) */
+.icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
+
+/* Header */
+header.site { background: var(--band); }   /* soft grey header, no line: separates it from the white page below */
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; letter-spacing: .08em; color: var(--text); text-decoration: none; }
+.wordmark span { color: var(--blue); }
+.logo { width: 1.9rem; height: 1.9rem; }   /* about 1.5 times the height of the name beside it */
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; }
+nav a { font-weight: 700; color: var(--text); text-decoration: none; padding: .25rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--blue); color: var(--blue); }
+
+/* Hero */
+.hero { padding-top: 3rem; padding-bottom: 2rem; }
+.tag { display: inline-block; background: var(--yellow); color: var(--text); font-weight: 700; font-size: .9rem; line-height: 1.4; padding: .25rem .8rem; border-radius: 999px; margin: 0 0 1rem; }
+h1 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 1rem; color: var(--blue); }
+.lead { font-size: 1.25rem; max-width: 44rem; margin: 0 0 2rem; }
+.experience { font-size: 1.1rem; border-left: 6px solid var(--blue); padding: .25rem 0 .25rem 1rem; margin: -0.75rem 0 2rem; }
+.experience strong { color: var(--blue); }
+
+/* Images in the case studies */
+figure { margin: 0 0 2rem; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--band); }
+.hero figure img { max-height: 28rem; object-fit: cover; }   /* banner photos never fill the whole screen */
+figcaption { font-size: .95rem; margin-top: .6rem; color: var(--charcoal); }
+
+/* Stats: big numbers on a strong black line, no boxes */
+.stats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; padding: 0; margin: 0 0 3rem; }
+.stats li { border-top: 3px solid var(--text); padding: 1rem 0 0; }
+.stats strong { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 2.5rem; line-height: 1; margin-bottom: .35rem; color: var(--blue); }
+
+/* Sections */
+section { padding: 3rem 0; }
+section.band { background: var(--band); }
+h2 { font-family: var(--font-heading); font-weight: 800; font-size: 1.8rem; line-height: 1.2; margin: 0 0 1.25rem; padding-left: .9rem; border-left: 6px solid var(--yellow); }
+h3 { font-weight: 800; font-size: 1.3rem; margin: 2rem 0 .75rem; color: var(--blue); }   /* sub-headings stay in Nunito Sans */
+p, li { max-width: 46rem; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2rem; margin: 0; }
+.details dt { font-weight: 800; }
+.details dd { margin: .25rem 0 0; }
+.details ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+ol.flow { padding-left: 1.5rem; }
+ol.flow li { margin-bottom: .6rem; }
+.callout { border-left: 6px solid var(--blue); background: var(--white); padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: 46rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.button { display: inline-flex; align-items: center; gap: .6rem; background: var(--charcoal); color: var(--white); font-weight: 700; padding: .8rem 1.4rem; text-decoration: none; border: 2px solid var(--charcoal); border-radius: 4px; }
+.button:hover { background: var(--white); color: var(--text); }
+.ack { font-size: .95rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2rem; }
+.more { font-weight: 700; }
+.more .icon { margin-left: .35rem; }   /* arrow stays next to the last word, even when the link wraps */
+
+/* Code and prompt excerpts */
+pre { background: var(--text); color: var(--white); padding: 1.25rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; max-width: 52rem; white-space: pre-wrap; border-radius: var(--radius); }
+blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; border-left: 6px solid var(--blue); background: var(--white); max-width: 46rem; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Cards: picture, label on the picture, title with arrow. No box around them.
+   The whole card is clickable through the title link. */
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.5rem 1.75rem; padding: 0; margin: 0 0 1rem; }
+.cards li { position: relative; display: flex; flex-direction: column; gap: .5rem; max-width: none; }
+.cards p { margin: 0; }
+.card-media { position: relative; margin-bottom: .5rem; }
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--band); }
+.card-media .tag { position: absolute; top: .75rem; left: .75rem; margin: 0; max-width: calc(100% - 1.5rem); background: var(--blue); color: var(--white); box-shadow: 0 0 0 2px var(--white); }
+.cards .tag { align-self: flex-start; margin: 0; }
+.cards h2, .cards h3 { font-family: var(--font-text); font-weight: 800; font-size: 1.3rem; line-height: 1.3; border: 0; padding: 0; margin: 0; color: var(--text); }
+.cards h2 a, .cards h3 a { display: inline-flex; align-items: flex-start; gap: .5rem; color: var(--text); text-decoration: none; }
+.cards h2 a .icon, .cards h3 a .icon { color: var(--blue); margin-top: .2em; transition: transform .15s ease; }
+.cards h2 a::after, .cards h3 a::after { content: ""; position: absolute; inset: 0; }   /* stretch the link over the card */
+.cards li:hover h2 a, .cards li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cards li:hover .icon { transform: translateX(4px); }
+.cards:not(.boxed) li:focus-within { outline: 4px solid var(--text); outline-offset: 6px; border-radius: var(--radius); }
+.cards:not(.boxed) li:focus-within h2 a:focus-visible, .cards:not(.boxed) li:focus-within h3 a:focus-visible { outline: none; }
+.cards .facts { margin: .75rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
+.cards .facts dt { font-weight: 800; }
+.cards .facts dd { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .cards .icon { transition: none; } .cards li:hover .icon { transform: none; } }
+
+/* Featured work on the home page: four cards in a balanced 2 x 2 grid on wide screens */
+@media (min-width: 48rem) { .cards.featured { grid-template-columns: repeat(2, 1fr); } }
+
+/* Cards without a picture (Experiments) sit in a soft panel instead */
+.cards.boxed li { background: var(--band); border-radius: var(--radius); padding: 1.5rem; }
+.band .cards.boxed li { background: var(--white); }
+
+/* Jump links on the case studies page */
+.jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; }
+.jump a { display: inline-block; font-weight: 700; padding: .5rem 1rem; border: 2px solid var(--blue); border-radius: 999px; text-decoration: none; }
+.jump a:hover { background: var(--blue); color: var(--white); }
+
+/* About page */
+.job { border-top: 1px solid var(--text); padding: 1.5rem 0; }
+.job h3 { margin: 0; }
+.job .meta { font-weight: 700; margin: .25rem 0 .75rem; }
+.skills dt { font-weight: 800; color: var(--blue); margin-top: 1.25rem; }
+.skills dd { margin: .25rem 0 0; max-width: 46rem; }
+.portrait { display: block; width: 10rem; height: 10rem; object-fit: cover; border-radius: 50%; margin-bottom: 1.5rem; }
+
+/* Contact page: portrait beside the text (above it on phones), small coffee cup after "fika" */
+.contact { display: grid; grid-template-columns: minmax(12rem, 20rem) 1fr; gap: 2rem 3.5rem; align-items: center; }
+.contact-photo { display: block; width: 100%; max-width: 20rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.contact-text .details { margin-bottom: 1.5rem; }
+.ride { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; }
+.ride img { width: 9rem; height: 9rem; flex: none; object-fit: cover; border: 0; border-radius: var(--radius); }
+.ride figcaption { margin: 0; font-size: 1.05rem; color: var(--text); }
+.fika { display: inline-block; width: 2.6rem; height: 2.6rem; margin: -0.4rem 0 0 .4rem; vertical-align: middle; mix-blend-mode: multiply; }
+@media (max-width: 48rem) {
+  .contact { grid-template-columns: 1fr; }
+  .contact-photo { max-width: 11rem; }
+}
+
+/* "Why ask me?" block on the Services page */
+.why { border-left: 6px solid var(--blue); padding: .25rem 0 .25rem 1.25rem; margin: 0 0 2.5rem; max-width: 46rem; }
+.why h2 { border: 0; padding: 0; font-size: 1.4rem; margin: 0 0 .5rem; }
+
+/* About page: portrait with a playful motto beside it */
+.intro-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem 2rem; margin: 0 0 2rem; }
+.tshirt-photo { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: var(--radius); }
+.motto { position: relative; flex: 1 1 16rem; max-width: 26rem; margin: 0; background: var(--band); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.motto p { margin: 0; }
+.motto p + p { margin-top: .75rem; }
+.motto .motto-line { font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; line-height: 1.2; color: var(--text); }
+.motto .motto-line span { display: block; margin-top: .25rem; font-family: var(--font-text); font-weight: 700; font-size: 1.05rem; color: var(--blue); }
+@media (min-width: 48rem) {   /* small speech-bubble tail pointing at the photo */
+  .motto::before { content: ""; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-left: 0; border-right-color: var(--band); }
+}
+
+/* Short services list on the home page */
+.service-list { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+.service-list li { margin-bottom: .5rem; }
+
+/* Status labels on experiments */
+.status { display: inline-block; font-weight: 800; font-size: .9rem; padding: .2rem .8rem; border: 1px solid var(--text); border-radius: 999px; margin: 0; align-self: flex-start; }
+.status.live { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.status.idea { background: var(--white); color: var(--text); }
+.status.research { background: var(--yellow); color: var(--text); border-color: var(--yellow); }
+.cards .meta { font-size: .95rem; }
+
+/* Experiments: icon badge and status label on one row at the top of each card */
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.exp-icon { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--white); color: var(--blue); flex: none; }
+.exp-icon svg { width: 2rem; height: 2rem; }
+.band .exp-icon { background: var(--band); }
+
+/* Footer: charcoal block, invitation, white line, contact links with icons */
+footer.site { background: var(--charcoal); color: var(--white); padding: 3rem 0 2rem; margin-top: 0; }
+main > :last-child { margin-bottom: 0; }
+main > div.hero:last-child { padding-bottom: 4rem; }
+.links-row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 2rem 0 0; }
+footer.site a { color: var(--white); }
+footer.site a:hover { color: var(--yellow); }
+footer.site a:focus-visible { color: var(--text); }
+.footer-cta { font-size: 1.2rem; margin: 0 0 1.75rem; }
+.footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; padding: 1.75rem 0; border-top: 1px solid var(--white); }
+.footer-links li { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+.footer-links a { display: inline-flex; align-items: center; gap: .6rem; }
+.copyright { margin: 0; font-size: .95rem; }
+
+/* Bullet lists inside a card keep normal list styling */
+.cards li li, .cards.boxed li li { display: list-item; position: static; gap: 0; padding: 0; margin: 0 0 .35rem; background: none; border-radius: 0; }
+.cards li ul { margin: 0; padding-left: 1.2rem; }

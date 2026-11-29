@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Draft: not linked from the case studies list yet. Remove the next line when it goes live. -->
+<meta name="robots" content="noindex">
+<title>Invoice reporting solution case study | Eva Olsson</title>
+<meta name="description" content="Designing a scalable solution for complex electricity invoice scenarios at a wholesale telco.">
+<link rel="stylesheet" href="../css/style.css?v=202611291000">
+<link rel="icon" type="image/png" href="../images/favicon-gear.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html"><img class="logo" src="../images/logo-gear.png" alt="" width="128" height="128">EVA <span>|</span> PORTFOLIO</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Case studies</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Helping out</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="tag">Enterprise case study</p>
+    <h1>Invoice reporting solution</h1>
+    <p class="lead">Designing a scalable solution for complex invoice scenarios.</p>
+    <figure>
+      <img src="../images/invoice-hero.jpg" alt="Accounting documents and invoices on a desk." width="1600" height="1065">
+    </figure>
+    <ul class="stats" aria-label="Key numbers">
+      <li><strong>10+</strong> SME interviews</li>
+      <li><strong>4</strong> personas developed</li>
+      <li><strong>22+</strong> business rules mapped</li>
+      <li><strong>4.7/5</strong> user design satisfaction</li>
+    </ul>
+  </div>
+
+  <section class="band" aria-labelledby="details">
+    <div class="wrap">
+      <h2 id="details">Project details</h2>
+      <dl class="details">
+        <div><dt>Client</dt><dd>Broadband infrastructure team</dd></div>
+        <div><dt>Duration</dt><dd>5 months</dd></div>
+        <div><dt>Skills</dt><dd>UX research, prototyping, UI design, business analysis</dd></div>
+        <div><dt>Tools</dt><dd>Balsamiq, Adobe Illustrator, Adobe Photoshop, PowerPoint, Excel, Jira</dd></div>
+        <div><dt>Key stakeholders</dt><dd><ul>
+          <li>End users</li>
+          <li>Product owners and product managers</li>
+          <li>Software engineers (front end and back end)</li>
+          <li>Subject matter experts (SMEs)</li>
+          <li>IT architects</li>
+        </ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <div class="wrap">
+      <h2 id="background">Background and challenge</h2>
+      <p>Broadband infrastructure uses a huge amount of electricity to keep devices, exchanges and network nodes running. That usage is tracked through DEM meters, but the data isn't always straightforward. Sometimes it's a clean breakdown, sometimes a lump sum, and sometimes it includes the maximum possible power draw, even if that wasn't used. (A separate project looked at fair pricing, so telcos weren't charged full price for unused capacity, but that's a story for another time.)</p>
+      <p>Each month, power companies across Australia send a flood of invoices to the wholesale telco. Every supplier has its own format, pricing model and way of interpreting usage, which made automation tricky. Hundreds of invoices, each slightly different and often complex, had to be reviewed, validated and approved by hand.</p>
+      <p>The main stakeholder, who would become the system owner, was very busy, and automating such a messy, high-volume process felt ambitious to him. But the goal was clear: a solution that could handle the variety, reduce manual effort and stay accurate.</p>
+      <p>The real challenge was making sense of it all: knowing when an invoice could safely be processed automatically, spotting edge cases, and presenting everything in a clean, consistent way. It wasn't just about automation. It was about bringing clarity and control back to a chaotic, high-stakes process.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="approach">
+    <div class="wrap">
+      <h2 id="approach">Approach and journey</h2>
+
+      <h3>1. Research and business rules mapping</h3>
+      <p>At the heart of this was a deceptively complex question: when can an invoice be trusted enough to pay automatically? To answer it, I led deep-dive sessions with SMEs, end users, software engineers and the IT architect, working through invoice formats, device types and DEM reporting discrepancies across the network.</p>
+      <p>Together we uncovered more than 20 distinct business rules, each a decision point in the automation logic. The rules set acceptable variance thresholds by device type and usage, flagged missing or misaligned fields, and allowed for changing formats across power suppliers. Every rule had to reconcile the supplier's invoice with the telco's own reporting data.</p>
+      <p>To manage this, I created a business rules matrix that became the central reference for the Product Owner, SMEs and development team. It covered metered and unmetered scenarios, mapped how each field should be interpreted, and supported validation across very different invoice structures.</p>
+      <p>I also created decision tables to support testing without mocking up huge numbers of invoices. Each rule was broken into its possible combinations of conditions, showing which combinations needed testing and which didn't.</p>
+      <figure>
+        <img src="../images/invoice-rules-matrix.png" alt="Part of the invoice validation business rules table. Each row is a rule, such as checking that the account number, NMI and site ID exist, with its exception type and resolution action. The columns show how each rule applies to each energy retailer." width="1510" height="969">
+      </figure>
+
+      <h3>2. Workflows and personas</h3>
+      <p>I ran workshops with SMEs and end users to define the workflow for each business rule. The workflows showed what users needed to do to check an invoice was correct, and what the system did to either process it for payment or alert users to issues. I created both overview and detailed workflow views for each rule.</p>
+      <dl class="details">
+        <div><dt>Auditor: first line of defence</dt><dd>Reviews exceptions the system flags, such as mismatched fields, unexpected variances or missing data. Investigates discrepancies, checks them against DEM reporting and documents findings, so only clean invoices move forward.</dd></div>
+        <div><dt>Business approvers and SMEs: verification layer</dt><dd>Receive invoices the auditor escalates, interpret complex cases like supplier-specific formats or unusual device usage, and confirm whether an invoice can be paid or needs more action.</dd></div>
+        <div><dt>Product owner and system owner: strategic oversight</dt><dd>Keeps the business rules current, onboards new power companies, aligns auditors, approvers, SMEs and developers, and prioritises improvements in the backlog, so the solution scales as the ecosystem grows.</dd></div>
+      </dl>
+      <h3>End-to-end flow</h3>
+      <ol class="flow">
+        <li><strong>Invoice received:</strong> the system applies the business rules and processes it automatically where possible</li>
+        <li><strong>Exception detected:</strong> the auditor reviews discrepancies against DEM data</li>
+        <li><strong>Escalation needed:</strong> business approvers or SMEs check complex or unusual cases</li>
+        <li><strong>Approval and payment:</strong> once validated, invoices are processed for payment</li>
+        <li><strong>Continuous improvement:</strong> the product owner updates rules and adapts to new suppliers and formats</li>
+      </ol>
+
+      <h3>3. Customisable views for different needs</h3>
+      <p>Each user group needed different information. The system needed a common format for clarity and comparison, but users also needed to tailor their views to their own work.</p>
+      <p>I designed customisable dashboards where users could filter, search and save favourite views. Auditors, approvers and SMEs could quickly find what mattered to them, while the application kept one consistent structure. I validated these choices with stakeholders and SMEs through medium-fidelity wireframes, which evolved into a responsive design that solved the core usability problems from the research.</p>
+      <figure>
+        <img src="../images/invoice-home.png" alt="Medium-fidelity wireframe of the Invoice Manager home screen." width="1167" height="837">
+        <figcaption>Invoice Manager home screen</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/invoice-auditor-filters.png" alt="Wireframe of the business rules management screen, where auditors apply layered filters to isolate exceptions." width="1169" height="510">
+        <figcaption>Business rules management: auditors apply layered filters to isolate exceptions for review</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/invoice-approval-filter.png" alt="Wireframe of the approval status filter, showing pending, approved and rejected invoices." width="1203" height="611">
+        <figcaption>Approval status filter: pending, approved or rejected invoices</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/invoice-detail.png" alt="Wireframe of the detailed invoice view, showing extracted fields, issues highlighted against thresholds and approver decisions." width="1152" height="850">
+        <figcaption>Detailed invoice view: extracted fields, issues against thresholds, and approver decisions</figcaption>
+      </figure>
+
+      <h3>4. Graphic design and branding</h3>
+      <p>From the wireframes, I created a graphic design that fitted the telco's existing internal tools. I applied the company's colours, typography and design conventions so the interface felt like a natural part of the systems people already used every day. I also turned the solution's abbreviation into a logotype, giving it a recognisable mark alongside other enterprise applications.</p>
+      <p>Accessibility was non-negotiable. I tested all colours, backgrounds and fonts against WCAG 2.0 for contrast and readability. The final design was validated with end users and the Product Owner, confirming it met their needs and gave a consistent, inclusive experience on desktop and tablet.</p>
+      <figure>
+        <img src="../images/invoice-final-design.png" alt="Final design of the Invoice Manager search screen in teal and blue, with invoice filters, a results table with colour-coded payment status labels, a summary for the selected period, and a steps panel on the right." width="1199" height="999">
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="my-part">
+    <div class="wrap">
+      <h2 id="my-part">My part</h2>
+      <ul>
+        <li>Led the business analysis of rules, requirements and regulations</li>
+        <li>Wrote user stories and backlog items for the development team</li>
+        <li>Led the UX and UI design process</li>
+        <li>Created wireframes, decision tables and final mock-ups, tested by SMEs and reviewed by stakeholders</li>
+        <li>Facilitated stakeholder workshops and alignment</li>
+        <li>Ran user and usability testing</li>
+        <li>Turned the rules into practical UX and UI features</li>
+        <li>Reviewed the design against accessibility guidelines</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="impact">
+    <div class="wrap">
+      <h2 id="impact">Impact and learnings</h2>
+      <p>The solution turned a manual, error-prone process into a streamlined system able to handle thousands of invoices a month. By codifying more than 20 business rules and mapping different formats into one structure, the team cut review time and improved accuracy. Exception filters gave auditors and approvers confidence, and customisable views gave each group the flexibility they needed.</p>
+      <p>It delivered scalability for new suppliers, transparency through the rules matrix, and inclusion by meeting WCAG standards. For me, it reinforced the importance of balancing automation with human oversight, and showed how wireframes and decision tables can align stakeholders quickly in complex environments.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="footer-cta">Feel free to connect with me on LinkedIn or send me an email. <strong>Let's collaborate!</strong></p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/evaolsson/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eva Olsson on LinkedIn</span></a></li>
+      <li><a href="mailto:hello@evalagom.au"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hello@evalagom.au</span></a></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Greater Melbourne, Victoria, Australia</span></li>
+    </ul>
+    <p class="copyright">&copy; 2026 Eva Olsson. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

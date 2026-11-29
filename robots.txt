@@ -1,0 +1,36 @@
+# evalagom.au: search and AI search welcome, AI training not allowed.
+
+# Block crawlers that collect content to train AI models
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# Everyone else, including search engines and AI search
+# (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot)
+User-agent: *
+Allow: /
+
+Sitemap: https://evalagom.au/sitemap.xml

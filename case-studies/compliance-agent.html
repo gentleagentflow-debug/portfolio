@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance interpretation AI agent case study | Eva Olsson</title>
+<meta name="description" content="Designing a lightweight AI agent that maps Victorian regulations to public-facing content, clearly and transparently.">
+<link rel="stylesheet" href="../css/style.css?v=202611291000">
+<link rel="icon" type="image/png" href="../images/favicon-gear.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html"><img class="logo" src="../images/logo-gear.png" alt="" width="128" height="128">EVA <span>|</span> PORTFOLIO</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Case studies</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Helping out</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="tag">Governance &amp; Compliance</p>
+    <h1>Compliance interpretation AI agent</h1>
+    <p class="lead">Designing a lightweight AI tool to map Victorian regulations to content with clarity and strategic insight.</p>
+    <ul class="stats" aria-label="Key numbers">
+      <li><strong>6+</strong> role and task requirements analysed</li>
+      <li><strong>3</strong> AI reasoning flows designed</li>
+      <li><strong>3</strong> user guidance patterns defined</li>
+      <li><strong>10+</strong> test runs</li>
+    </ul>
+  </div>
+
+  <section class="band" aria-labelledby="details">
+    <div class="wrap">
+      <h2 id="details">Project details</h2>
+      <dl class="details">
+        <div><dt>Client</dt><dd>Governance and compliance (portfolio demonstration)</dd></div>
+        <div><dt>Duration</dt><dd>About 3 hours</dd></div>
+        <div><dt>Skills</dt><dd>AI workflow design, governance mapping, UX, structured reasoning, ethical design</dd></div>
+        <div><dt>Tools</dt><dd><ul>
+          <li>Lindy (AI agent builder)</li>
+          <li>Perplexity (scanning and analysing sources)</li>
+          <li>Copilot (prompt design and iteration)</li>
+          <li>Publicly available regulation documents</li>
+          <li>Microsoft Word (research notes and report structure)</li>
+        </ul></dd></div>
+        <div><dt>Key stakeholders (hypothetical)</dt><dd><ul>
+          <li>Information governance lead</li>
+          <li>Records and archives advisers</li>
+          <li>Privacy and risk specialists</li>
+          <li>IT architects</li>
+          <li>Compliance and assurance teams</li>
+        </ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <div class="wrap">
+      <h2 id="background">Background and challenge</h2>
+      <p>Compliance teams often struggle to interpret dense Victorian regulations and map them to what their organisation does. Public-facing content rarely makes obligations explicit, so internal teams compare standards like the PDP Act, PROV standards and the VPDSS against what the organisation says publicly, by hand.</p>
+      <p>The challenge was to create a lightweight AI agent to support this work: extracting obligations, analysing public content and presenting a clear, structured comparison. It had to work without access to internal systems, using only public information, insights from a job description, and my own governance experience.</p>
+      <p>The goal was not to automate compliance. It was to show, through a quick live prototype, how AI can clarify complexity, support uplift conversations and model responsible, transparent AI behaviour.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="approach">
+    <div class="wrap">
+      <h2 id="approach">Approach and journey</h2>
+
+      <h3>1. Research</h3>
+      <p>With no access to internal subject matter experts, I did my own research:</p>
+      <ul>
+        <li>Analysed the job description for an Information Compliance Lead</li>
+        <li>Reviewed 8+ Victorian regulatory and governance sources</li>
+        <li>Synthesised common obligations across PROV, the VPDSS, the PDP Act and public sector guidance</li>
+        <li>Mapped typical governance workflows from my experience in compliance-related roles</li>
+        <li>Identified the core user need: "Help me understand what the regulation requires and how our content aligns."</li>
+      </ul>
+      <p>This became the foundation for the agent's reasoning structure.</p>
+
+      <h3>2. Designing the AI agent flow</h3>
+      <p>The design work focused on the agent's reasoning flows and the steps that guide the user. I created three structured flows that define:</p>
+      <ul>
+        <li>How the agent prompts the user, and what inputs it needs</li>
+        <li>How scraping is handled (only when a URL is provided)</li>
+        <li>How obligations are extracted and public content is summarised</li>
+        <li>How alignment is mapped and scored</li>
+        <li>How the final report is structured</li>
+      </ul>
+      <p>This logic-first design makes the agent behave predictably and transparently.</p>
+      <p><a class="button" href="https://chat.lindy.ai/eva-olssons-workspace-2/lindy/chat-696c2bbbe1a9415565fd21e6">Try the agent in Lindy<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p>You'll need a free Lindy account to use it.</p>
+      <figure>
+        <img src="../images/compliance-agent-flow.png" alt="Detailed flow view of the agent in Lindy, showing its steps from user input to report." width="814" height="974">
+        <figcaption>The agent's flow in Lindy</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/compliance-agent-chat.png" alt="The chat screen where the user gives the agent a regulation and the content to compare." width="769" height="952">
+        <figcaption>What the user sees when using the agent</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/compliance-agent-report.png" alt="Part of the report the agent generated, including the obligation mapping table with scores." width="1600" height="885">
+        <figcaption>The generated report</figcaption>
+      </figure>
+
+      <h3>3. Prompt refinement and ethical safeguards</h3>
+      <p>To make the agent's behaviour stable and save credits in Lindy, I ran 10+ refinement cycles in Copilot first. This let me iterate quickly on the reasoning structure, guardrails and output format before moving the final version into Lindy. The refinement focused on:</p>
+      <ul>
+        <li>Strengthening ethical safeguards, so the agent never gives legal advice</li>
+        <li>Making source transparency explicit</li>
+        <li>Clarifying how scraping works (only when URLs are provided)</li>
+        <li>Improving the user flow and input prompts</li>
+        <li>Making the agent explain its output structure before analysing</li>
+        <li>Reducing ambiguity in scoring and interpretation</li>
+        <li>Creating a predictable, repeatable workflow</li>
+      </ul>
+      <p>Below is an excerpt of the system prompt the agent uses, to show the structure and ethical design built into the workflow.</p>
+<pre><code>You are an AI assistant that interprets Victorian information governance regulations
+and compares them to public-facing organisational content. You extract obligations,
+summarise content, map alignment, identify gaps, and provide plain-language insights.
+You support strategic compliance thinking, not legal advice.
+
+Always begin by showing the userflow:
+
+## How to Use This Agent
+1. Provide the regulation or standard text (or a URL for scraping)
+2. Provide the public-facing content you want analysed (or a URL for scraping)
+3. (Optional) Ask for a STAR example
+4. I will then generate a structured compliance interpretation report
+
+Then show the output preview:
+
+## Your Report Will Include:
+- Extracted Obligations
+- Summary of Public Content
+- Obligation Mapping Table (with scoring)
+- Plain-Language Interpretation
+- Strategic Summary
+- STAR Example (optional)
+- References
+- Source Transparency Notes
+
+Ask for inputs:
+"To begin, please provide:
+- Regulation text or URL
+- Public-facing content or URL
+- (Optional) Request a STAR example"
+
+Do NOT begin analysis until the user provides the required inputs.
+
+When analysing:
+- Extract obligations
+- Summarise public content
+- Map alignment using a 0–2 scoring model
+- Provide plain-language interpretation
+- Provide a strategic summary
+- Include references and transparency notes
+
+Ethical guardrails:
+- Never provide legal advice
+- Never fabricate regulatory text
+- Never scrape without a URL
+- Distinguish explicit evidence from inference
+- Be transparent about sources and limitations</code></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="my-part">
+    <div class="wrap">
+      <h2 id="my-part">My part</h2>
+      <ul>
+        <li>Researched the regulations and governance context</li>
+        <li>Designed the AI reasoning flows and user guidance steps</li>
+        <li>Built structured workflows for extracting and mapping obligations</li>
+        <li>Built in ethical safeguards and transparency notes</li>
+        <li>Iterated the prompt and output structure for clarity and usability</li>
+        <li>Made sure the agent behaves predictably and doesn't stray into legal advice</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="impact">
+    <div class="wrap">
+      <h2 id="impact">Impact and learnings</h2>
+      <p>This prototype showed that an AI-supported compliance interpretation workflow is feasible, fast to design and easy to test. The whole concept, from research, flows and prompt refinement to this case study, took about 3 hours. Lightweight prototypes can show what's possible without heavy investment.</p>
+      <p>It also showed clear time-saving potential. A person would spend hours reading regulations, extracting obligations, reviewing content, comparing alignment and writing a report. The agent runs the same workflow in seconds, which makes it worth exploring further.</p>
+      <h3>What's next</h3>
+      <ul>
+        <li>Building the agent in other models</li>
+        <li>Refining the scoring (the 0–2 scale is a first draft) to better reflect risk, confidence and impact</li>
+        <li>Designing a tracking system and dashboard that reports on compliance over time, makes predictions and flags outliers</li>
+        <li>Making the report more concise, with linked references instead of inline citations</li>
+        <li>Connecting outputs to content owners, for accountability and follow-up actions</li>
+        <li>Embedding the agent in Microsoft 365 workflows, including SharePoint and Microsoft Purview, to track obligations, assign actions and keep clear audit trails</li>
+        <li>Adding ownership metadata and transparency notes, to make responsibility clear if something goes wrong</li>
+        <li>Letting agents notify stakeholders, escalate issues or start remediation workflows</li>
+      </ul>
+      <p>Overall, this early test validated the concept and opened the door to exploring how AI can support governance and compliance teams with clarity, speed and structure.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="footer-cta">Feel free to connect with me on LinkedIn or send me an email. <strong>Let's collaborate!</strong></p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/evaolsson/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eva Olsson on LinkedIn</span></a></li>
+      <li><a href="mailto:hello@evalagom.au"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hello@evalagom.au</span></a></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Greater Melbourne, Victoria, Australia</span></li>
+    </ul>
+    <p class="copyright">&copy; 2026 Eva Olsson. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
